@@ -250,6 +250,13 @@
     );
   }
 
+  function isSpecialNumberTransformation(from, to) {
+    return (
+      SPECIAL_TRANSFORMATIONS.has(`${from}:${to}`) ||
+      SPECIAL_TRANSFORMATIONS.has(`${to}:${from}`)
+    );
+  }
+
   /**
    * 2本移動の特殊変形ルール（例: 7→11、4→11などへの変換）に合致するか判定する
    * 入力パラメタ: 
@@ -275,14 +282,19 @@
     if (!isCorrectEquation(newLeft, newOperator, newRight, newResult)) {
       return false;
     }
-    if (newOperator !== operator || newResult !== result) {
+    if (newOperator !== operator) {
       return false;
     }
     return (
-      (SPECIAL_TRANSFORMATIONS.has(`${left}:${newLeft}`) &&
-        right === newRight) ||
-      (SPECIAL_TRANSFORMATIONS.has(`${right}:${newRight}`) &&
-        left === newLeft)
+      (isSpecialNumberTransformation(left, newLeft) &&
+        right === newRight &&
+        result === newResult) ||
+      (isSpecialNumberTransformation(right, newRight) &&
+        left === newLeft &&
+        result === newResult) ||
+      (isSpecialNumberTransformation(result, newResult) &&
+        left === newLeft &&
+        right === newRight)
     );
   }
 
