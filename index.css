@@ -1,52 +1,97 @@
 @charset "UTF-8";
+* {
+	box-sizing: border-box;
+}
 body {
 	margin: 0;
 	padding: 0;
 	font-family: "游ゴシック Medium", "ヒラギノ角ゴ Pro", "Hiragino Kaku Gothic Pro", "メイリオ", "Meiryo", sans-serif;
 	line-height: 1.6;
     font-size: 16px;
+	color: #3f3328;
+	background:
+		radial-gradient(ellipse at 8% 16%, rgba(190, 49, 42, 0.08), transparent 24rem),
+		radial-gradient(ellipse at 92% 76%, rgba(190, 149, 65, 0.12), transparent 28rem),
+		#f7f1e6;
 }
 #header-container {
   margin: 0 auto;
   width: 694px;
 }
 header {
-	background-color: #214555;
+	background: linear-gradient(112deg, #641e26 0%, #9d302c 66%, #bd6538 100%);
+	border-bottom: 4px solid #d6ad5e;
 }
 #head-inner {
-    padding: 25px 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 190px;
+	padding: 24px 0;
+}
+.header-copy {
+	position: relative;
+	z-index: 1;
+	max-width: 390px;
+}
+.newyear-kicker {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+	margin: 0 0 4px;
+	color: #f1d58e;
+	font-size: 28px;
+	font-weight: bold;
+	letter-spacing: 0.16em;
+	white-space: nowrap;
+}
+.newyear-illustration {
+	position: absolute;
+	top: 50%;
+	right: -4px;
+	width: 270px;
+	height: auto;
+	transform: translateY(-50%);
 }
 h1 {
 	font-size: 26px;
 	font-weight: bold;
 	padding: 10px 0 0 0;
 	margin: 0;
-	color: #f3e6d2;
+	color: #fff8e8;
 }
 h1 a {
 	font-weight: bold;
-	color: #f3e6d2;
+	color: #fff8e8;
 	text-decoration: none;
 }
 h1 a:hover {
-	color: #e8f3f9;
+	color: #f1d58e;
 	text-decoration: none;
 }
 .description {
 	line-height: 1.2;
-	color: #f3f2eb;
+	color: #f9ead6;
 	margin: 0.5em 0 1em 0;
 }
 h2 {
 	font-size: 22px;
 	margin: 0;
 	padding: 4px 0;
-	border-bottom: 1px solid #999;
+	border-bottom: 1px solid #d7c8a9;
+	color: #76262a;
 }
-#content-wrapper {margin: 0 auto;
-    width: 694px;}
+#content-wrapper {
+	margin: 24px auto;
+	width: 694px;
+	padding: 0 24px;
+	border: 1px solid #e5d7b9;
+	border-radius: 14px;
+	background: rgba(255, 254, 250, 0.94);
+	box-shadow: 0 10px 30px rgba(82, 48, 31, 0.08);
+}
 main {
-	color: #333;
+	color: #3f3328;
 }
 #inner {
 	padding: 20px 0 0 0;
@@ -83,18 +128,18 @@ aside {
 }
 .side-title {
 	padding: 7px 16px 7px 16px;
-	background-color: #f1f1f1;
-	color: #333;
+	background-color: #f6eddb;
+	color: #76262a;
 	font-weight: bold;
-	border: 1px solid #ccc;
+	border: 1px solid #e5d7b9;
 	margin-bottom: 10px;
 	border-radius: 5px;
 }
 .side {
 	margin: 0 0 10px 0;
 	padding: 2px 8px 8px 7px;
-	background-color: #fcfcfc;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	background-color: #fffdf7;
+	box-shadow: 0 2px 5px rgba(82, 48, 31, 0.08);
 	border-radius: 5px;
 }
 .side ul {
@@ -107,7 +152,7 @@ aside {
 }
 .side li a {
 	text-decoration: none;
-	color: #214555;
+	color: #8e302b;
 }
 .side li a:hover {
 	text-decoration: underline;
@@ -117,6 +162,7 @@ footer {
 	height: 100px;
 	clear: both;
 	text-align: center;
+	color: #756550;
 }
 blockquote {
 	border: 1px solid #ccc;
@@ -128,21 +174,33 @@ blockquote {
     margin: 0;
 	width: 100%;
 }
-header {
-
-}
 #head-inner {
-    padding: 25px 10px;
-	background-color: #214555;
+	min-height: 170px;
+	padding: 20px 10px;
+}
+.header-copy {
+	max-width: 58%;
+}
+.newyear-kicker {
+	font-size: 22px;
+}
+.newyear-illustration {
+	right: 6px;
+	width: 42%;
 }
 .description {
 }
 #content-wrapper {
-margin: 0;
-	width: 100%;}
+	margin: 14px 0;
+	width: 100%;
+	padding: 0 18px;
+	border-right: 0;
+	border-left: 0;
+	border-radius: 0;
+}
 main {
 width: 100%;
-	color: #333;
+	color: #3f3328;
 }
 #inner {
 	padding: 20px 10px 0 10px;
